@@ -1,0 +1,6 @@
+# Permit only the reviewed synthetic test fixtures beneath this directory.
+!/buildings.csv
+!/evidence_points.csv
+!/reference_intensities.csv
+!/grid_counts.csv
+!/year_weights.csv

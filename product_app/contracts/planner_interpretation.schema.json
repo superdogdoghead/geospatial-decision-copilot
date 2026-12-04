@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local planner interpretation 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "decision",
+    "intent",
+    "scope",
+    "capability",
+    "scenarios",
+    "metrics",
+    "settings",
+    "reason"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "decision": {
+      "enum": [
+        "interpret",
+        "clarify",
+        "unsupported"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "selected_building",
+        "dataset_summary",
+        "evidence_risk",
+        "data_quality",
+        "aggregate_b2",
+        null
+      ]
+    },
+    "scope": {
+      "enum": [
+        "current_building",
+        "dataset",
+        null
+      ]
+    },
+    "capability": {
+      "enum": [
+        "selected_values",
+        "match",
+        "fallback",
+        "floor_reason",
+        "status",
+        "summary",
+        "risk",
+        "quality",
+        "b2_values",
+        "b2_interval",
+        "b2_grouped_method",
+        "b2_population",
+        null
+      ]
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "existing",
+          "usual",
+          "advanced"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 3
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "b0",
+          "b1",
+          "floor_area",
+          "mean",
+          "p05",
+          "p95",
+          "width",
+          "counter",
+          "seed",
+          "draws"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 10
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "independent",
+          "grouped_500m"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 2
+    },
+    "reason": {
+      "enum": [
+        null,
+        "ambiguous_intent",
+        "ambiguous_scope",
+        "unknown_scenario",
+        "unsupported_scope",
+        "unsupported_metric"
+      ]
+    }
+  }
+}

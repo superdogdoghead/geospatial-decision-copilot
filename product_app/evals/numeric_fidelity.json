@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.1.0",
+  "verification_command": "python -B -m product_app.tests.test_contracts --record-numeric-fidelity",
+  "python_version": "3.12.10",
+  "jsonschema_version": "4.26.0",
+  "tests_run": 5,
+  "cases": [
+    {
+      "id": "N01",
+      "title": "Per-building B0",
+      "input": "Existing synthetic fixture and demo configuration with in-memory negative probes where applicable.",
+      "test": "NumericFidelityTests.test_n01_b0_exact",
+      "expected_field": "/object/results/b0_mwh_a",
+      "prohibited": "Any changed B0 scenario value or missing value.",
+      "result": "pass",
+      "observed": {
+        "matched_buildings": 10,
+        "null_results": 2,
+        "matched_numerical_scenario_values": 24,
+        "unit": "MWh/a"
+      }
+    },
+    {
+      "id": "N02",
+      "title": "Per-building B1",
+      "input": "Existing synthetic fixture and demo configuration with in-memory negative probes where applicable.",
+      "test": "NumericFidelityTests.test_n02_b1_exact",
+      "expected_field": "/object/results/b1_mwh_a",
+      "prohibited": "Any changed B1 scenario value or missing value.",
+      "result": "pass",
+      "observed": {
+        "matched_buildings": 10,
+        "null_results": 2,
+        "matched_numerical_scenario_values": 24,
+        "unit": "MWh/a"
+      }
+    },
+    {
+      "id": "N03",
+      "title": "Aggregate B2",
+      "input": "Existing synthetic fixture and demo configuration with in-memory negative probes where applicable.",
+      "test": "NumericFidelityTests.test_n03_b2_exact",
+      "expected_field": "/aggregate_uncertainty_context/b2",
+      "prohibited": "A changed scenario statistic, scope, run setting or unsupported-lookup count.",
+      "result": "pass",
+      "observed": {
+        "snapshots_checked": 10,
+        "nonzero_unsupported_lookup_probe": {
+          "independent": 907,
+          "grouped_500m": 925
+        },
+        "scenario_keys": {
+          "independent": [
+            "existing",
+            "usual",
+            "advanced"
+          ],
+          "grouped_500m": [
+            "existing",
+            "usual",
+            "advanced"
+          ]
+        },
+        "unsupported_lookup_building_draws": {
+          "independent": 0,
+          "grouped_500m": 0
+        },
+        "seed": 20261125,
+        "draws": 2000,
+        "unit": "GWh/a"
+      }
+    },
+    {
+      "id": "N04",
+      "title": "Scope integrity",
+      "input": "Existing synthetic fixture and demo configuration with in-memory negative probes where applicable.",
+      "test": "NumericFidelityTests.test_n04_scope_integrity",
+      "expected_field": "/object/risk/building_level_b2_available",
+      "prohibited": "Building-level B2 fields, truthy availability or unsupported schema fields.",
+      "result": "pass",
+      "observed": {
+        "snapshots_checked": 10,
+        "invalid_mutations_rejected": 5
+      }
+    },
+    {
+      "id": "N05",
+      "title": "Units, null and zero",
+      "input": "Existing synthetic fixture and demo configuration with in-memory negative probes where applicable.",
+      "test": "NumericFidelityTests.test_n05_units_null_and_zero",
+      "expected_field": "/object/risk/decision_impact",
+      "prohibited": "Unit conversion, rounding or null/zero substitution in the adapter.",
+      "result": "pass",
+      "observed": {
+        "default_s09_existing_b0_mwh_a": 16.0,
+        "default_s09_existing_b1_mwh_a": 13.6,
+        "default_existing_independent_mean_gwh_a": 0.2954624,
+        "zero_probe_existing_b0_mwh_a": 0.0,
+        "zero_probe_existing_independent_mean_gwh_a": 0.0,
+        "missing_probe_existing_b0_mwh_a": null
+      }
+    }
+  ]
+}

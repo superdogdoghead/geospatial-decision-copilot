@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geospatial-decision-copilot:polygon-spatial-alkis-input:1.0.0",
+  "title": "Approved ALKIS Polygon spatial input 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_kind",
+    "source",
+    "spatial",
+    "source_collection",
+    "source_geometry_fingerprint_method",
+    "members",
+    "evidence_points"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "polygon-spatial-alkis-input/1.0.0"
+    },
+    "dataset_kind": {
+      "const": "OFFICIAL_ALKIS_ARCHIVE"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crs",
+        "axis_order",
+        "coordinate_unit",
+        "query_extent_xy_m",
+        "collection_envelope_xy_m",
+        "collection_envelope_decimal_xy_m",
+        "coverage_status",
+        "coverage_basis",
+        "positional_accuracy"
+      ],
+      "properties": {
+        "crs": {
+          "const": "EPSG:25832"
+        },
+        "axis_order": {
+          "const": [
+            "E",
+            "N"
+          ]
+        },
+        "coordinate_unit": {
+          "const": "m"
+        },
+        "query_extent_xy_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 4
+        },
+        "collection_envelope_xy_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 4
+        },
+        "collection_envelope_decimal_xy_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "$ref": "#/$defs/decimal"
+            }
+          ],
+          "items": false,
+          "minItems": 4
+        },
+        "coverage_status": {
+          "const": "PARTIAL"
+        },
+        "coverage_basis": {
+          "const": "WHOLE_FEATURES_INTERSECTING_BOUNDED_QUERY"
+        },
+        "positional_accuracy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "value",
+            "unit",
+            "source"
+          ],
+          "properties": {
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "value": {
+              "type": "null"
+            },
+            "unit": {
+              "type": "null"
+            },
+            "source": {
+              "const": "UNPOPULATED_IN_ARCHIVED_GML"
+            }
+          }
+        }
+      }
+    },
+    "source_collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_stamp",
+        "returned_count"
+      ],
+      "properties": {
+        "time_stamp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "returned_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source_geometry_fingerprint_method": {
+      "const": "alkis-polygon-qualification-1c.v1"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/member"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "evidence_points": {
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "sha256",
+        "bytes",
+        "artifact_encoding",
+        "metadata_sha256",
+        "manifest_sha256",
+        "provider",
+        "product",
+        "dataset_registry",
+        "archived_request",
+        "retrieved_at",
+        "release_id",
+        "licence",
+        "licence_url",
+        "attribution",
+        "adaptation"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_encoding": {
+          "const": "WFS_2_0_GML_3_2_UTF8"
+        },
+        "metadata_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_registry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archived_request": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "licence": {
+          "const": "CC BY 4.0"
+        },
+        "licence_url": {
+          "const": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adaptation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^[+-]?[0-9]{1,14}(?:\\.[0-9]{1,30})?$",
+      "maxLength": 46
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_member",
+        "source_feature_id",
+        "source_namespace",
+        "gml_id",
+        "gml_identifier",
+        "geometry_id",
+        "declared_crs",
+        "geometry_type",
+        "geometry_designation",
+        "reference_geometry",
+        "source_ring_decimal_xy",
+        "crosses_query_boundary",
+        "original_geometry_fingerprint"
+      ],
+      "properties": {
+        "source_member": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_feature_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gml_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gml_identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declared_crs": {
+          "const": "http://www.opengis.net/def/crs/epsg/0/25832"
+        },
+        "geometry_type": {
+          "const": "Polygon"
+        },
+        "geometry_designation": {
+          "enum": [
+            "http://inspire.ec.europa.eu/codelist/HorizontalGeometryReferenceValue/footPrint",
+            "http://inspire.ec.europa.eu/codelist/HorizontalGeometryReferenceValue/combined"
+          ]
+        },
+        "reference_geometry": {
+          "type": "boolean"
+        },
+        "source_ring_decimal_xy": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/decimal"
+              },
+              {
+                "$ref": "#/$defs/decimal"
+              }
+            ],
+            "items": false,
+            "minItems": 2
+          },
+          "minItems": 1,
+          "maxItems": 2048
+        },
+        "crosses_query_boundary": {
+          "type": "boolean"
+        },
+        "original_geometry_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      }
+    }
+  }
+}

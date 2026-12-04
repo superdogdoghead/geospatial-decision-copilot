@@ -1,0 +1,40 @@
+name: Release candidate offline regression
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the selected revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare tracked sources and install dependencies in the image
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Acceptance revision %s\n' "$GITHUB_SHA"
+          source_dir="$RUNNER_TEMP/planner-source"
+          image_dir="$RUNNER_TEMP/planner-image"
+          mkdir -- "$source_dir" "$image_dir"
+          git archive --format=tar HEAD | tar -xf - -C "$source_dir"
+          cp -- "$source_dir/ci/planner-offline.Dockerfile" "$image_dir/Dockerfile"
+          cp -- "$source_dir/product_app/requirements.txt" "$source_dir/product_app/requirements-polygon-audit.txt" "$image_dir/"
+          docker build --pull --tag planner-offline:ci "$image_dir"
+      - name: Run regression and clean startup without external networking
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev --env HOME=/tmp \
+            --mount "type=bind,src=$RUNNER_TEMP/planner-source,dst=/work,readonly" \
+            --workdir /work planner-offline:ci \
+            sh -ec 'python -B -X utf8 ci/run_offline_planner.py --require-network-namespace && python -B -X utf8 ci/check_local_start.py'

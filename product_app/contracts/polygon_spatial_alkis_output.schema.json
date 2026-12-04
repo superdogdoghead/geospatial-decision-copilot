@@ -1,0 +1,638 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geospatial-decision-copilot:polygon-spatial-alkis-audit:1.0.0",
+  "title": "Approved ALKIS Polygon spatial audit 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorized_scope",
+    "input",
+    "input_revision",
+    "run_id",
+    "methods",
+    "backend",
+    "counts",
+    "units",
+    "grid",
+    "science",
+    "source_accounting",
+    "buildings",
+    "overlap_inventory"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "polygon-spatial-alkis-audit/1.0.0"
+    },
+    "authorized_scope": {
+      "const": "ARCHIVED_ALKIS_GEOMETRY_ONLY"
+    },
+    "input": {
+      "$ref": "urn:geospatial-decision-copilot:polygon-spatial-alkis-input:1.0.0"
+    },
+    "input_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_geometry_fingerprint",
+        "validated_geometry_fingerprint",
+        "geometry",
+        "grid",
+        "overlap",
+        "xml"
+      ],
+      "properties": {
+        "original_geometry_fingerprint": {
+          "const": "alkis-polygon-qualification-1c.v1"
+        },
+        "validated_geometry_fingerprint": {
+          "const": "polygon-alkis-native-binary64/v1"
+        },
+        "geometry": {
+          "const": "polygon-alkis-geos-qualification/v1"
+        },
+        "grid": {
+          "const": "polygon-centroid-grid/v1"
+        },
+        "overlap": {
+          "const": "polygon-pair-intersections/v1"
+        },
+        "xml": {
+          "const": "polygon-alkis-bounded-expat/v1"
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shapely",
+        "geos",
+        "pyproj",
+        "proj",
+        "proj_epsg_database",
+        "jsonschema",
+        "expat",
+        "python"
+      ],
+      "properties": {
+        "shapely": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geos": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pyproj": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proj": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proj_epsg_database": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jsonschema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "official_footprint",
+        "qualified",
+        "excluded",
+        "query_edge_crossing",
+        "qualified_query_edge_crossing",
+        "thermal_calculation_population"
+      ],
+      "properties": {
+        "source": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "official_footprint": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "query_edge_crossing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qualified_query_edge_crossing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thermal_calculation_population": {
+          "const": 0
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinates",
+        "area"
+      ],
+      "properties": {
+        "coordinates": {
+          "const": "m"
+        },
+        "area": {
+          "const": "m²"
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "use",
+        "origin_xy",
+        "index_convention"
+      ],
+      "properties": {
+        "use": {
+          "const": "DIAGNOSTIC_ONLY"
+        },
+        "origin_xy": {
+          "const": [
+            0,
+            0
+          ]
+        },
+        "index_convention": {
+          "const": "FLOOR_HALF_OPEN"
+        }
+      }
+    },
+    "science": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "real_evidence_matching",
+        "real_world_ownership",
+        "thermal_area",
+        "statistical_fallback",
+        "real_heat_execution",
+        "review_reasons"
+      ],
+      "properties": {
+        "real_evidence_matching": {
+          "const": "NOT_VERIFIED"
+        },
+        "real_world_ownership": {
+          "const": "UNAVAILABLE"
+        },
+        "thermal_area": {
+          "const": "UNAVAILABLE"
+        },
+        "statistical_fallback": {
+          "const": "DISABLED"
+        },
+        "real_heat_execution": {
+          "const": "BLOCKED"
+        },
+        "review_reasons": {
+          "const": [
+            "PARTIAL_SPATIAL_COVERAGE",
+            "UNKNOWN_POSITIONAL_ACCURACY",
+            "NO_VERIFIED_REAL_EVIDENCE"
+          ]
+        }
+      }
+    },
+    "source_accounting": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/accounting"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/building"
+      },
+      "maxItems": 100
+    },
+    "overlap_inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/overlap"
+      },
+      "maxItems": 4950
+    }
+  },
+  "$defs": {
+    "accounting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_member",
+        "source_feature_id",
+        "source_feature_ref",
+        "geometry_designation",
+        "source_artifact_sha256",
+        "declared_crs",
+        "geometry_type",
+        "original_geometry_fingerprint",
+        "validated_geometry_fingerprint",
+        "disposition",
+        "exclusion_reason",
+        "crosses_query_boundary"
+      ],
+      "properties": {
+        "source_member": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_feature_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_feature_ref": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "geometry_designation": {
+          "enum": [
+            "http://inspire.ec.europa.eu/codelist/HorizontalGeometryReferenceValue/footPrint",
+            "http://inspire.ec.europa.eu/codelist/HorizontalGeometryReferenceValue/combined"
+          ]
+        },
+        "source_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "declared_crs": {
+          "const": "http://www.opengis.net/def/crs/epsg/0/25832"
+        },
+        "geometry_type": {
+          "const": "Polygon"
+        },
+        "original_geometry_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "validated_geometry_fingerprint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "GEOMETRY_QUALIFIED",
+            "EXCLUDED"
+          ]
+        },
+        "exclusion_reason": {
+          "oneOf": [
+            {
+              "enum": [
+                "UNVERIFIED_FOOTPRINT_REFERENCE",
+                "UNVERIFIED_REFERENCE_GEOMETRY_FLAG",
+                "RING_NOT_EXPLICITLY_CLOSED",
+                "DUPLICATE_VERTEX",
+                "VERTICES_COLLAPSE_AT_BINARY64",
+                "COORDINATES_OUTSIDE_CRS_DOMAIN",
+                "COORDINATES_OUTSIDE_CRS_AREA_OF_USE",
+                "SOURCE_POLYGON_DOES_NOT_INTERSECT_QUERY",
+                "INVALID_POLYGON",
+                "NONPOSITIVE_OR_NONFINITE_AREA",
+                "CLEARANCE_AT_BINARY64_RESOLUTION"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crosses_query_boundary": {
+          "type": "boolean"
+        }
+      },
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "GEOMETRY_QUALIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "validated_geometry_fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "exclusion_reason": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "validated_geometry_fingerprint": {
+            "type": "null"
+          },
+          "exclusion_reason": {
+            "enum": [
+              "UNVERIFIED_FOOTPRINT_REFERENCE",
+              "UNVERIFIED_REFERENCE_GEOMETRY_FLAG",
+              "RING_NOT_EXPLICITLY_CLOSED",
+              "DUPLICATE_VERTEX",
+              "VERTICES_COLLAPSE_AT_BINARY64",
+              "COORDINATES_OUTSIDE_CRS_DOMAIN",
+              "COORDINATES_OUTSIDE_CRS_AREA_OF_USE",
+              "SOURCE_POLYGON_DOES_NOT_INTERSECT_QUERY",
+              "INVALID_POLYGON",
+              "NONPOSITIVE_OR_NONFINITE_AREA",
+              "CLEARANCE_AT_BINARY64_RESOLUTION"
+            ]
+          }
+        }
+      }
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_feature_id",
+        "source_accounting_ref",
+        "original_ring_ref",
+        "crs",
+        "geometry_disposition",
+        "thermal_area_m2",
+        "thermal_area_reason",
+        "evidence_status",
+        "matching_route",
+        "actual_footprint_area_m2",
+        "math_area_centroid_xy_m",
+        "diagnostic_bbox_xy_m",
+        "diagnostic_envelope_area_m2",
+        "grid"
+      ],
+      "properties": {
+        "source_feature_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_accounting_ref": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "original_ring_ref": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "crs": {
+          "const": "EPSG:25832"
+        },
+        "geometry_disposition": {
+          "const": "GEOMETRY_QUALIFIED"
+        },
+        "thermal_area_m2": {
+          "type": "null"
+        },
+        "thermal_area_reason": {
+          "const": "OUTSIDE_GEOMETRY_AUDIT_SCOPE"
+        },
+        "evidence_status": {
+          "const": "NO_VERIFIED_REAL_EVIDENCE"
+        },
+        "matching_route": {
+          "const": "NOT_RUN"
+        },
+        "actual_footprint_area_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "math_area_centroid_xy_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        },
+        "diagnostic_bbox_xy_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 4
+        },
+        "diagnostic_envelope_area_m2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "500",
+            "1000"
+          ],
+          "properties": {
+            "500": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cell",
+                "crosses_grid_line"
+              ],
+              "properties": {
+                "cell": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2
+                },
+                "crosses_grid_line": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "1000": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "cell",
+                "crosses_grid_line"
+              ],
+              "properties": {
+                "cell": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2
+                },
+                "crosses_grid_line": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "overlap": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feature_ids",
+            "relation",
+            "intersection_area_m2"
+          ],
+          "properties": {
+            "feature_ids": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            },
+            "relation": {
+              "enum": [
+                "DISJOINT",
+                "BOUNDARY_TOUCHING"
+              ]
+            },
+            "intersection_area_m2": {
+              "const": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feature_ids",
+            "relation",
+            "intersection_area_m2"
+          ],
+          "properties": {
+            "feature_ids": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            },
+            "relation": {
+              "enum": [
+                "POSITIVE_AREA_OVERLAP",
+                "COINCIDENT"
+              ]
+            },
+            "intersection_area_m2": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

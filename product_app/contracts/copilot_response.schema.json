@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Read-only Copilot Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "evidence_refs", "uncertainty_notes", "review_recommendations", "limitations", "refusal_reason"],
+  "properties": {
+    "summary": { "type": "string", "maxLength": 1800 },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field_path", "supports"],
+        "properties": {
+          "field_path": { "type": "string" },
+          "supports": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "uncertainty_notes": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+    "review_recommendations": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+    "limitations": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+    "refusal_reason": { "type": ["string", "null"], "maxLength": 500 }
+  }
+}

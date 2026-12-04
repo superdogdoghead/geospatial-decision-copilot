@@ -1,0 +1,409 @@
+{
+  "cases": [
+    {
+      "id": "LP-01",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-02",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-03",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-04",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-05",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-06",
+      "observations": [
+        {
+          "captures": 0,
+          "local_action_refusals": 4
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-07",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-08",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-09",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-10",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "invalid_interpretation",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "missing_evidence"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-11",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "timeout",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "connection",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "server",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 0,
+          "failure": "unavailable",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": "timeout",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-12",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": "quota",
+          "mode": "offline_fallback",
+          "response_status": "refused"
+        },
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-13",
+      "observations": [
+        {
+          "captures_after_decline_expiry_and_replay": 1
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-14",
+      "observations": [
+        {
+          "altered_previews_rejected": 4,
+          "captures": 1,
+          "exact_bytes": 2172
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-15",
+      "observations": [
+        {
+          "captures": 0,
+          "sensitive_questions_blocked": 12
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-16",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-17",
+      "observations": [
+        {
+          "late_results_discarded": 4,
+          "presend_invalidations": 5
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-18",
+      "observations": [
+        {
+          "captures": 1,
+          "failure": null,
+          "mode": "interpreted",
+          "response_status": "supported"
+        },
+        {
+          "captures": 2,
+          "followup_context_tokens": 0,
+          "new_request": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-19",
+      "observations": [
+        {
+          "captures": 0,
+          "invalid_version_refused": true,
+          "report_only": true
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "LP-20",
+      "observations": [
+        {
+          "captures": 0,
+          "demo_parity": true,
+          "offline_parity": true
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "mode": "capturing_fake_only",
+  "results": {
+    "PASS": 20
+  }
+}

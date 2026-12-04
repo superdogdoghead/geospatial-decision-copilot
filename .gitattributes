@@ -1,0 +1,2 @@
+# Preserve candidate bytes across platforms. The CSV pilot binds revision IDs to raw file bytes.
+* -text

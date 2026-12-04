@@ -1,0 +1,1231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User-data Evidence Snapshot 2.0.0 (local audit)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_type",
+    "run_id",
+    "input_revision",
+    "dataset",
+    "source_manifest",
+    "spatial",
+    "validation",
+    "buildings",
+    "status_counts",
+    "eligible_buildings",
+    "excluded_buildings",
+    "population",
+    "baseline",
+    "b2_scope",
+    "building_level_quantiles_available",
+    "b2",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "snapshot_type": {
+      "const": "user_data_run_audit"
+    },
+    "run_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "input_revision": {
+      "$ref": "#/$defs/digest"
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "label",
+        "dataset_kind",
+        "is_synthetic",
+        "analysis_crs",
+        "seed",
+        "draws",
+        "scenario_definitions",
+        "taxonomy",
+        "reference_intensity"
+      ],
+      "properties": {
+        "dataset_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_kind": {
+          "enum": [
+            "user_owned",
+            "synthetic_test_only"
+          ]
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        },
+        "analysis_crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "draws": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "scenario_definitions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existing",
+            "usual",
+            "advanced"
+          ],
+          "properties": {
+            "existing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "usual": {
+              "type": "string",
+              "minLength": 1
+            },
+            "advanced": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "taxonomy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "periods",
+            "sizes"
+          ],
+          "properties": {
+            "periods": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "sizes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          }
+        },
+        "reference_intensity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "energy_basis",
+            "area_denominator",
+            "area_basis_evidence"
+          ],
+          "properties": {
+            "unit": {
+              "const": "kWh/(m²·a)"
+            },
+            "energy_basis": {
+              "const": "useful_residential_space_heating"
+            },
+            "area_denominator": {
+              "type": "string",
+              "minLength": 1
+            },
+            "area_basis_evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "source_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest",
+        "buildings",
+        "reference_intensities"
+      ],
+      "properties": {
+        "manifest": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "buildings": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "building_attributes": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "evidence_points": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "reference_intensities": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "grid_counts": {
+          "$ref": "#/$defs/manifest_entry"
+        },
+        "year_weights": {
+          "$ref": "#/$defs/manifest_entry"
+        }
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_unit",
+        "geometry_attestation",
+        "coverage_scope",
+        "reprojected",
+        "fallback_grid",
+        "grouping_grid"
+      ],
+      "properties": {
+        "coordinate_unit": {
+          "const": "m"
+        },
+        "geometry_attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "source_reference",
+            "support",
+            "uses_polygon_envelopes"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "generated_test_rectangles",
+                "source_declared",
+                "independently_verified"
+              ]
+            },
+            "source_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "support": {
+              "const": "axis_aligned_rectangles"
+            },
+            "uses_polygon_envelopes": {
+              "const": false
+            }
+          }
+        },
+        "coverage_scope": {
+          "const": "submitted_dataset_only"
+        },
+        "reprojected": {
+          "const": false
+        },
+        "fallback_grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cell_width_m",
+            "origin_m",
+            "index_convention",
+            "counts_supplied"
+          ],
+          "properties": {
+            "cell_width_m": {
+              "const": 1000
+            },
+            "origin_m": {
+              "const": [
+                0,
+                0
+              ]
+            },
+            "index_convention": {
+              "const": "floor_half_open"
+            },
+            "counts_supplied": {
+              "type": "boolean"
+            }
+          }
+        },
+        "grouping_grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cell_width_m",
+            "origin_m",
+            "index_convention"
+          ],
+          "properties": {
+            "cell_width_m": {
+              "const": 500
+            },
+            "origin_m": {
+              "const": [
+                0,
+                0
+              ]
+            },
+            "index_convention": {
+              "const": "floor_half_open"
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "accepted_buildings",
+        "warning_count",
+        "blocking_errors",
+        "warning_acknowledgement_revision",
+        "issues"
+      ],
+      "properties": {
+        "revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted_buildings": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "warning_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocking_errors": {
+          "const": 0
+        },
+        "warning_acknowledgement_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/building"
+      },
+      "minItems": 1
+    },
+    "status_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calculated",
+        "missing_floor",
+        "unresolved"
+      ],
+      "properties": {
+        "calculated": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "missing_floor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "eligible_buildings": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "excluded_buildings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contributors",
+        "excluded"
+      ],
+      "properties": {
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "building_id",
+              "reason"
+            ],
+            "properties": {
+              "building_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "enum": [
+                  "missing_floor",
+                  "unresolved",
+                  "missing_baseline_intensity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "existing",
+        "usual",
+        "advanced"
+      ],
+      "properties": {
+        "existing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "b0_gwh_a",
+            "b1_gwh_a"
+          ],
+          "properties": {
+            "b0_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            },
+            "b1_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "usual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "b0_gwh_a",
+            "b1_gwh_a"
+          ],
+          "properties": {
+            "b0_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            },
+            "b1_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "advanced": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "b0_gwh_a",
+            "b1_gwh_a"
+          ],
+          "properties": {
+            "b0_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            },
+            "b1_gwh_a": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "b2_scope": {
+      "const": "dataset_aggregate"
+    },
+    "building_level_quantiles_available": {
+      "const": false
+    },
+    "b2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independent",
+        "grouped_500m"
+      ],
+      "properties": {
+        "independent": {
+          "$ref": "#/$defs/b2_setting"
+        },
+        "grouped_500m": {
+          "$ref": "#/$defs/b2_setting"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/pointer"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/lineage"
+      },
+      "minProperties": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pointer": {
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)+$"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "pointer"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "pointer": {
+          "$ref": "#/$defs/pointer"
+        }
+      }
+    },
+    "index": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "manifest_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "source",
+        "version",
+        "permission"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "permission": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "sha256",
+        "row",
+        "original_field",
+        "normalized_field",
+        "unit",
+        "transformation"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "manifest",
+            "buildings",
+            "building_attributes",
+            "evidence_points",
+            "reference_intensities",
+            "grid_counts",
+            "year_weights"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "original_field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transformation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "scope",
+        "unit",
+        "scenario",
+        "rule",
+        "engine_ref",
+        "sources",
+        "depends_on",
+        "candidates"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/reference"
+        },
+        "scope": {
+          "enum": [
+            "building",
+            "dataset_aggregate",
+            "run"
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario": {
+          "anyOf": [
+            {
+              "enum": [
+                "existing",
+                "usual",
+                "advanced"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          },
+          "uniqueItems": true
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_index",
+        "outcome",
+        "reason_code",
+        "matching_reason",
+        "engine_note",
+        "period_counts",
+        "selected_period",
+        "selected_size"
+      ],
+      "properties": {
+        "cell_index": {
+          "$ref": "#/$defs/index"
+        },
+        "outcome": {
+          "enum": [
+            "applied",
+            "cell_not_found",
+            "empty_period_counts",
+            "no_positive_period_counts",
+            "tied_dominant_period",
+            "unavailable"
+          ]
+        },
+        "reason_code": {
+          "enum": [
+            "dominant_period_selected",
+            "cell_not_found",
+            "empty_period_counts",
+            "no_positive_period_counts",
+            "tied_dominant_period",
+            "unavailable"
+          ]
+        },
+        "matching_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "boundary_contact_excluded",
+                "equal_nearest_distance",
+                "no_eligible_point_within_20m"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "engine_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "period_counts": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected_period": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected_size": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "calculated",
+        "missing_floor",
+        "unresolved",
+        "missing_baseline_intensity"
+      ]
+    },
+    "route": {
+      "enum": [
+        "strict",
+        "multi_candidate",
+        "nearest_10m",
+        "nearest_20m",
+        "statistical_fallback",
+        "unmatched"
+      ]
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "building_id",
+        "status",
+        "assignment_route",
+        "match_note",
+        "point_ids",
+        "nearest_cross_owner_flag",
+        "floor_area_m2",
+        "b0_mwh_a",
+        "b1_mwh_a",
+        "fallback_attempt",
+        "retained_evidence",
+        "null_reasons"
+      ],
+      "properties": {
+        "building_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "assignment_route": {
+          "$ref": "#/$defs/route"
+        },
+        "match_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "point_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "nearest_cross_owner_flag": {
+          "type": "boolean"
+        },
+        "floor_area_m2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "b0_mwh_a": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "existing",
+                "usual",
+                "advanced"
+              ],
+              "properties": {
+                "existing": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "usual": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "advanced": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "b1_mwh_a": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "existing",
+                "usual",
+                "advanced"
+              ],
+              "properties": {
+                "existing": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "usual": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "advanced": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fallback_attempt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fallback"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retained_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "point_id",
+              "source"
+            ],
+            "properties": {
+              "point_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "$ref": "#/$defs/source"
+              }
+            }
+          }
+        },
+        "null_reasons": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "floor_area_m2": {
+              "$ref": "#/$defs/status"
+            },
+            "b0_mwh_a": {
+              "$ref": "#/$defs/status"
+            },
+            "b1_mwh_a": {
+              "$ref": "#/$defs/status"
+            }
+          }
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "role",
+        "row",
+        "record_id",
+        "field",
+        "message",
+        "correction",
+        "calculation_allowed"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "warning",
+            "info",
+            "error"
+          ]
+        },
+        "role": {
+          "enum": [
+            "manifest",
+            "buildings",
+            "building_attributes",
+            "evidence_points",
+            "reference_intensities",
+            "grid_counts",
+            "year_weights"
+          ]
+        },
+        "row": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculation_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "b2_setting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenarios",
+        "unsupported_lookup_building_draws"
+      ],
+      "properties": {
+        "scenarios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existing",
+            "usual",
+            "advanced"
+          ],
+          "properties": {
+            "existing": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mean_gwh_a",
+                "p05_gwh_a",
+                "p95_gwh_a",
+                "p05_p95_width_gwh_a"
+              ],
+              "properties": {
+                "mean_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p95_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_p95_width_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "usual": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mean_gwh_a",
+                "p05_gwh_a",
+                "p95_gwh_a",
+                "p05_p95_width_gwh_a"
+              ],
+              "properties": {
+                "mean_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p95_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_p95_width_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "advanced": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mean_gwh_a",
+                "p05_gwh_a",
+                "p95_gwh_a",
+                "p05_p95_width_gwh_a"
+              ],
+              "properties": {
+                "mean_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p95_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "p05_p95_width_gwh_a": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "unsupported_lookup_building_draws": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

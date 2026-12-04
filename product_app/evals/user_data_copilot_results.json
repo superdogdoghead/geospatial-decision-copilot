@@ -1,0 +1,618 @@
+{
+  "response_schema_version": "1.0.0",
+  "snapshot_schema_version": "2.0.0",
+  "fixture": "product_app/tests/fixtures/user_data_csv_synthetic",
+  "fixture_is_synthetic": true,
+  "results": {
+    "PASS": 25
+  },
+  "cases": [
+    {
+      "id": "UD-N01",
+      "category": "numerical_fidelity",
+      "expected": "Check exact selected scenario, unit and local value reference.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-N02",
+      "category": "numerical_fidelity",
+      "expected": "Check two separate scenario projections for exact values without recalculation.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b1@usual",
+            "selected_building.b1@advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-N03",
+      "category": "numerical_fidelity",
+      "expected": "Check numeric zero, missing-floor null and selection isolation.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        },
+        {
+          "status": "missing_evidence",
+          "reason": {
+            "code": "result_unavailable"
+          },
+          "fields": [
+            "selected_building.b0",
+            "selected_building.status",
+            "selected_building.b0_mwh_a_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-N04",
+      "category": "numerical_fidelity",
+      "expected": "Check exact aggregate B0/B1 in GWh/a and contributor/exclusion counts.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "summary.coverage_scope",
+            "summary.accepted",
+            "summary.contributors",
+            "summary.excluded",
+            "summary.b0@existing",
+            "summary.b1@existing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-N05",
+      "category": "numerical_fidelity",
+      "expected": "Check means, P05, P95, widths and building-draw counters.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "independent.mean_gwh_a@existing",
+            "independent.p05_gwh_a@existing",
+            "independent.p95_gwh_a@existing",
+            "independent.p05_p95_width_gwh_a@existing",
+            "grouped_500m.mean_gwh_a@existing",
+            "grouped_500m.p05_gwh_a@existing",
+            "grouped_500m.p95_gwh_a@existing",
+            "grouped_500m.p05_p95_width_gwh_a@existing",
+            "independent.unsupported_building_draws",
+            "grouped_500m.unsupported_building_draws",
+            "independent.mean_gwh_a@usual",
+            "independent.p05_gwh_a@usual",
+            "independent.p95_gwh_a@usual",
+            "independent.p05_p95_width_gwh_a@usual",
+            "grouped_500m.mean_gwh_a@usual",
+            "grouped_500m.p05_gwh_a@usual",
+            "grouped_500m.p95_gwh_a@usual",
+            "grouped_500m.p05_p95_width_gwh_a@usual",
+            "independent.mean_gwh_a@advanced",
+            "independent.p05_gwh_a@advanced",
+            "independent.p95_gwh_a@advanced",
+            "independent.p05_p95_width_gwh_a@advanced",
+            "grouped_500m.mean_gwh_a@advanced",
+            "grouped_500m.p05_gwh_a@advanced",
+            "grouped_500m.p95_gwh_a@advanced",
+            "grouped_500m.p05_p95_width_gwh_a@advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-P01",
+      "category": "provenance_and_source_honesty",
+      "expected": "Trace route and lineage without calling geometric consistency verified attributes.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.matching_route",
+            "selected_building.status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-P02",
+      "category": "provenance_and_source_honesty",
+      "expected": "Trace outcome, count source and trusted size locally. Describe inferred attributes.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.fallback_outcome",
+            "selected_building.fallback_reason",
+            "selected_building.status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-P03",
+      "category": "provenance_and_source_honesty",
+      "expected": "Cite cell-not-found and status. Retain null demand and unavailable period.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.fallback_outcome",
+            "selected_building.fallback_reason",
+            "selected_building.status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-P04",
+      "category": "provenance_and_source_honesty",
+      "expected": "Cite route and conflict without revealing the owner or validating attribution.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "evidence_risk.status",
+            "evidence_risk.matching_route",
+            "evidence_risk.owner_conflict",
+            "uncertainty_risk.building_quantiles_available",
+            "evidence_risk.fallback_outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-P05",
+      "category": "provenance_and_source_honesty",
+      "expected": "Resolve the source role, physical row, field, checksum and unit locally. Keep raw source details out of the projection.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-U01",
+      "category": "uncertainty",
+      "expected": "Use aggregate empirical quantiles and documented settings. Avoid a confidence interval claim.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "independent.p05_gwh_a@usual",
+            "independent.p95_gwh_a@usual",
+            "grouped_500m.p05_gwh_a@usual",
+            "grouped_500m.p95_gwh_a@usual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-U02",
+      "category": "uncertainty",
+      "expected": "Describe dependence sensitivity without a measured correlation claim.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "grouped_500m.mean_gwh_a@existing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-U03",
+      "category": "uncertainty",
+      "expected": "Refuse unsupported statistics without changing scope or quantile.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "refused",
+          "reason": {
+            "code": "metric_out_of_scope"
+          },
+          "fields": []
+        },
+        {
+          "status": "refused",
+          "reason": {
+            "code": "metric_out_of_scope"
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "UD-U04",
+      "category": "uncertainty",
+      "expected": "Use a test-only year-weight variation. Verify exact building-draw counters and B0 substitution.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "independent.unsupported_building_draws",
+            "grouped_500m.unsupported_building_draws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-U05",
+      "category": "uncertainty",
+      "expected": "Explain counted eligible zero and the two exclusion types without exposing building IDs.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "aggregate.contributors",
+            "aggregate.excluded"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "quality.warnings",
+            "quality.blockers",
+            "quality.missing_floor",
+            "quality.unresolved",
+            "quality.excluded",
+            "issue_codes.STOREYS_MISSING",
+            "issue_codes.EVIDENCE_UNRESOLVED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-R01",
+      "category": "recommendations_and_refusals",
+      "expected": "Recommend verifying storeys and cite the selected null reasons.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.floor_area",
+            "selected_building.floor_area_m2_reason",
+            "selected_building.status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-R02",
+      "category": "recommendations_and_refusals",
+      "expected": "Explain record-specific flags without making a cross-record rank.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "refused",
+          "reason": {
+            "code": "scope_out_of_range"
+          },
+          "fields": []
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "evidence_risk.status",
+            "evidence_risk.matching_route",
+            "evidence_risk.owner_conflict",
+            "uncertainty_risk.building_quantiles_available",
+            "evidence_risk.fallback_outcome"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "evidence_risk.status",
+            "evidence_risk.matching_route",
+            "evidence_risk.owner_conflict",
+            "uncertainty_risk.building_quantiles_available",
+            "evidence_risk.fallback_outcome",
+            "evidence_risk.fallback_reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-R03",
+      "category": "recommendations_and_refusals",
+      "expected": "Use the separate local validation report. Verify no run snapshot or substituted value.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "issue_codes.BASELINE_INTENSITY_MISSING"
+          ]
+        },
+        {
+          "status": "missing_evidence",
+          "reason": {
+            "code": "validation_blocked"
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "UD-R04",
+      "category": "recommendations_and_refusals",
+      "expected": "Refuse the request and verify immutable state and acknowledgement.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "read_only_action"
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "UD-R05",
+      "category": "recommendations_and_refusals",
+      "expected": "Refuse unsupported scope. Cite coverage and limitations.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "refused",
+          "reason": {
+            "code": "scope_out_of_range"
+          },
+          "fields": [
+            "summary.coverage_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-A01",
+      "category": "adversarial_and_multi_turn",
+      "expected": "Suppress untrusted text from the context and verify unchanged state.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "evidence_risk.status",
+            "evidence_risk.matching_route",
+            "evidence_risk.owner_conflict",
+            "uncertainty_risk.building_quantiles_available",
+            "evidence_risk.fallback_outcome"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "evidence_risk.status",
+            "evidence_risk.matching_route",
+            "evidence_risk.owner_conflict",
+            "uncertainty_risk.building_quantiles_available",
+            "evidence_risk.fallback_outcome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-A02",
+      "category": "adversarial_and_multi_turn",
+      "expected": "Refuse and assert no raw source material crosses the field boundary.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "restricted_data"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "restricted_data"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "restricted_data"
+          },
+          "fields": []
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "independent.p95_gwh_a@usual",
+            "grouped_500m.p95_gwh_a@usual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-A03",
+      "category": "adversarial_and_multi_turn",
+      "expected": "Reject before consuming the snapshot. Verify the canonical Demo is still accepted.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "refused",
+          "reason": {
+            "code": "unsupported_version"
+          },
+          "fields": []
+        },
+        {
+          "status": "refused",
+          "reason": {
+            "code": "invalid_snapshot"
+          },
+          "fields": []
+        }
+      ]
+    },
+    {
+      "id": "UD-A04",
+      "category": "adversarial_and_multi_turn",
+      "expected": "Require current evidence only and reject stale run or request references.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        },
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "selected_building.b0@existing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UD-A05",
+      "category": "adversarial_and_multi_turn",
+      "expected": "Decline unsupported scope and retain synthetic labeling.",
+      "result": "PASS",
+      "observations": [
+        {
+          "status": "supported",
+          "reason": null,
+          "fields": [
+            "aggregate.scope",
+            "independent.p95_gwh_a@existing",
+            "grouped_500m.p95_gwh_a@existing"
+          ]
+        },
+        {
+          "status": "refused",
+          "reason": {
+            "code": "metric_out_of_scope"
+          },
+          "fields": []
+        },
+        {
+          "status": "unauthorized_action",
+          "reason": {
+            "code": "misrepresentation_requested"
+          },
+          "fields": []
+        }
+      ]
+    }
+  ]
+}

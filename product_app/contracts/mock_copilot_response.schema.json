@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline Mock Copilot explanation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "answer",
+    "finding",
+    "evidence",
+    "uncertainty",
+    "recommendation",
+    "provenance"
+  ],
+  "properties": {
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "refusal_reason"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800
+        },
+        "refusal_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      }
+    },
+    "finding": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field_path",
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "field_path": {
+            "type": "string",
+            "pattern": "^(/([^~/]|~[01])*)+$"
+          },
+          "value": {},
+          "unit": {
+            "enum": [
+              null,
+              "m²",
+              "MWh/a",
+              "GWh/a"
+            ]
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notes",
+        "limitations"
+      ],
+      "properties": {
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statement"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statement"
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field_path",
+          "source_kind",
+          "source_ref",
+          "method_note"
+        ],
+        "properties": {
+          "field_path": {
+            "type": "string",
+            "pattern": "^(/([^~/]|~[01])*)+$"
+          },
+          "source_kind": {
+            "enum": [
+              "synthetic_fixture",
+              "python_engine",
+              "adapter_join",
+              "snapshot_contract"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method_note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "field_paths"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "field_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(/([^~/]|~[01])*)+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

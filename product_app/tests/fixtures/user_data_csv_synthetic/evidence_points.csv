@@ -1,0 +1,6 @@
+# SYNTHETIC CSV INGESTION TEST — NOT REAL BUILDING DATA OR EMPIRICAL HEAT-DEMAND INTENSITIES.
+point_id,x_m,y_m,period,size
+T01,500118,6000110,older_test,compact_test
+T02,500335,6000110,rare_test,broad_test
+T03,500705,6000110,zero_test,compact_test
+T04,500844,6000110,newer_test,compact_test

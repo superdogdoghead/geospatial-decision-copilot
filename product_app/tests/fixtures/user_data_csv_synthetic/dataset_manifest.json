@@ -1,0 +1,81 @@
+{
+  "notice": "SYNTHETIC CSV INGESTION TEST — NOT REAL BUILDING DATA OR EMPIRICAL HEAT-DEMAND INTENSITIES.",
+  "dataset_id": "csv-pilot-synthetic-v1",
+  "dataset_kind": "synthetic_test_only",
+  "is_synthetic": true,
+  "analysis_crs": "EPSG:25832",
+  "crs_suitability_confirmed": true,
+  "geometry_attestation": {
+    "method": "generated_test_rectangles",
+    "source_reference": "Canonical generated rectangle test cases in the accompanying fixture README",
+    "support": "axis_aligned_rectangles",
+    "uses_polygon_envelopes": false
+  },
+  "sources": {
+    "buildings": {
+      "source": "Independent generated rectangular test records",
+      "version": "pilot-test-v1",
+      "permission": "Generated synthetic test material for local verification",
+      "crs": "EPSG:25832"
+    },
+    "evidence_points": {
+      "source": "Independent generated test points",
+      "version": "pilot-test-v1",
+      "permission": "Generated synthetic test material for local verification",
+      "crs": "EPSG:25832"
+    },
+    "reference_intensities": {
+      "source": "Invented intensity constants for pilot tests",
+      "version": "pilot-test-v1",
+      "permission": "Generated synthetic test material for local verification"
+    },
+    "grid_counts": {
+      "source": "Generated cell counts with no census source",
+      "version": "pilot-test-v1",
+      "permission": "Generated synthetic test material for local verification",
+      "crs": "EPSG:25832"
+    },
+    "year_weights": {
+      "source": "Invented weights for the stochastic test scenarios",
+      "version": "pilot-test-v1",
+      "permission": "Generated synthetic test material for local verification"
+    }
+  },
+  "reference_intensity": {
+    "source": "Invented intensity constants for pilot tests",
+    "version": "pilot-test-v1",
+    "permission": "Generated synthetic test material for local verification",
+    "unit": "kWh/(m²·a)",
+    "energy_basis": "useful_residential_space_heating",
+    "area_denominator": "rectangle area multiplied by storeys",
+    "area_basis_evidence": "Units selected solely to exercise the engine and tests; no empirical fit"
+  },
+  "grid_support": {
+    "cell_width_m": 1000,
+    "origin_m": [
+      0,
+      0
+    ],
+    "index_convention": "floor_half_open",
+    "orientation": "axis_aligned"
+  },
+  "seed": 19,
+  "draws": 16,
+  "taxonomy": {
+    "periods": [
+      "older_test",
+      "newer_test",
+      "rare_test",
+      "zero_test"
+    ],
+    "sizes": [
+      "compact_test",
+      "broad_test"
+    ]
+  },
+  "scenario_definitions": {
+    "existing": "Invented baseline test value",
+    "usual": "Invented alternate test value",
+    "advanced": "Invented third test value"
+  }
+}

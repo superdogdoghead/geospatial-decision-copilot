@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User-data Copilot Response 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "response_schema_version",
+    "request_id",
+    "intent",
+    "source_kind",
+    "context_version",
+    "response_status",
+    "answer",
+    "findings",
+    "evidence",
+    "uncertainty",
+    "limitations",
+    "recommendations",
+    "refusal_reason"
+  ],
+  "properties": {
+    "response_schema_version": {
+      "const": "1.0.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "intent": {
+      "enum": [
+        "selected_building",
+        "dataset_summary",
+        "evidence_risk",
+        "data_quality",
+        "aggregate_b2",
+        null
+      ]
+    },
+    "source_kind": {
+      "enum": [
+        "snapshot",
+        "validation_report",
+        "none"
+      ]
+    },
+    "context_version": {
+      "enum": [
+        "2.0.0",
+        null
+      ]
+    },
+    "response_status": {
+      "enum": [
+        "supported",
+        "partial",
+        "missing_evidence",
+        "refused",
+        "unauthorized_action"
+      ]
+    },
+    "answer": {
+      "$ref": "#/$defs/statement"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      },
+      "maxItems": 64
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 120,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      },
+      "maxItems": 64
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      },
+      "maxItems": 64
+    },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "refusal_reason": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/reason"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}:(0|[1-9][0-9]{0,2})$"
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "text",
+        "evidence_refs"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$",
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "text",
+        "evidence_refs",
+        "advisory_only"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$",
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "uniqueItems": true,
+          "maxItems": 20
+        },
+        "advisory_only": {
+          "const": true
+        }
+      }
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "result_unavailable",
+            "no_completed_run",
+            "validation_blocked",
+            "request_not_supported",
+            "clarification_required",
+            "selection_out_of_scope",
+            "metric_out_of_scope",
+            "scope_out_of_range",
+            "unsupported_version",
+            "invalid_snapshot",
+            "invalid_grounding",
+            "read_only_action",
+            "restricted_data",
+            "misrepresentation_requested"
+          ]
+        },
+        "additional_codes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "result_unavailable",
+              "no_completed_run",
+              "validation_blocked",
+              "request_not_supported",
+              "clarification_required",
+              "selection_out_of_scope",
+              "metric_out_of_scope",
+              "scope_out_of_range",
+              "unsupported_version",
+              "invalid_snapshot",
+              "invalid_grounding",
+              "read_only_action",
+              "restricted_data",
+              "misrepresentation_requested"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "source_kind",
+        "context_id",
+        "field_key",
+        "value",
+        "value_state",
+        "unit",
+        "scope",
+        "scenario",
+        "setting"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/token"
+        },
+        "source_kind": {
+          "enum": [
+            "snapshot",
+            "validation_report"
+          ]
+        },
+        "context_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field_key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$",
+          "maxLength": 100
+        },
+        "value": {
+          "type": [
+            "number",
+            "boolean",
+            "null",
+            "string"
+          ],
+          "maxLength": 160
+        },
+        "value_state": {
+          "enum": [
+            "present",
+            "unavailable"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "MWh/a",
+            "GWh/a",
+            "m²",
+            "count",
+            "buildings",
+            "building-draws",
+            null
+          ]
+        },
+        "scope": {
+          "enum": [
+            "building",
+            "dataset_aggregate",
+            "run",
+            "validation_report"
+          ]
+        },
+        "scenario": {
+          "enum": [
+            "existing",
+            "usual",
+            "advanced",
+            null
+          ]
+        },
+        "setting": {
+          "enum": [
+            "independent",
+            "grouped_500m",
+            null
+          ]
+        }
+      }
+    }
+  }
+}
