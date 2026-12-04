@@ -36,7 +36,7 @@ The scenario named in a question governs its response. A question without a scen
 
 ## Reliability and evaluation
 
-The V1.1 Windows offline regression passed **21 research tests** and **266 product tests**, including **54 Polygon tests**. Existing Evals passed **25 user-data**, **5 numeric**, **20 Demo** and **20 Fake Planner** cases. These are coverage counts for different suites, and some Evals also run within product discovery. They are reported separately to avoid counting the same cases twice. The research and synthetic CSV CLI outputs matched their frozen SHA-256 baselines. [Research reproducibility](docs/reproducibility.md) · [Regression commands](docs/product/STREAMLIT_MVP.md)
+The V1.1 functionality freeze (`86e700c`) passed the Windows offline regression with **21 research tests** and **266 product tests**, including **54 Polygon tests**. The subsequent release documentation update leaves that tested code intact. Existing Evals passed **25 user-data**, **5 numeric**, **20 Demo** and **20 Fake Planner** cases. These are coverage counts for different suites, and some Evals also run within product discovery. They are reported separately to avoid counting the same cases twice. The research and synthetic CSV CLI outputs matched their frozen SHA-256 baselines. [Research reproducibility](docs/reproducibility.md) · [Regression commands](docs/product/STREAMLIT_MVP.md)
 
 ## Quick start
 
@@ -75,7 +75,11 @@ Open [the local app](http://127.0.0.1:8501). Add `--port 8502` to the launch com
 
 The first independent Gemini 3.8 Flash pilot case, G-01, recorded HTTP 200, completed inference, a valid local plan and an exact four-field selector match. Its browser request returned HTTP 503. The seven separately recorded cases returned four HTTP 503 responses and three response-read timeouts.
 
-A live Flash-Lite browser check matched the reviewed evidence-risk question and displayed five evidence references. A separate three-case batch matched the data-quality case and resolved seven citations. The spatial-matching and aggregate-B2 cases returned HTTP 503. These runs used reviewed questions. The broader question entry is verified with mocked transport and awaits its own live demonstration. Both models use the Interactions endpoint. Its response-read timeout is 20 seconds to allow for provider latency. Both models retain a 5-second connection cap and a 25-second overall deadline. Model selection is manual. Offline tests exercise both successful and failed provider responses with simulated transport.
+The reviewed Flash-Lite G-03 browser interaction passed and displayed five local evidence references. The reviewed G-04 data-quality evaluation passed with seven local evidence citations. The spatial-matching and aggregate B2 cases in that batch returned HTTP 503.
+
+Mocked transport tests cover the free-text entry. The final live attempt with a new free-text question returned HTTP 503 before a model output could be validated or local evidence could be resolved. Provider availability varied across the recorded attempts. The successful cases document specific synthetic interactions. General model accuracy, production availability and real-city thermal accuracy remain unmeasured.
+
+Both models use the Interactions endpoint. Flash-Lite uses a 20-second response-read timeout. Both models retain a 5-second connection cap and a 25-second overall deadline. Model selection is manual.
 
 Google receives the exact question you approve and a static list of capabilities. Keep names, identifiers, credentials, addresses and other private details out of the question. Local checks catch some patterns, and the user reviews the exact request before each send. The app never attaches CSVs, geometries, snapshots or calculated results. User-owned uploads and the Real Geometry Audit remain offline. The app allows one send per approval and at most eight sends per browser session for the configured model. It does not retry automatically.
 
