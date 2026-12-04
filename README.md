@@ -71,8 +71,8 @@ B0 estimates annual useful space-heating demand from an area proxy and reference
 
 ## Licence and attribution
 
-The [licence and asset notice](ASSET_LICENSES.md) identifies the preserved MIT material, rights still pending for this candidate, and the separate CC BY 4.0 official data terms. The approved local ALKIS capture and its per-feature results and maps are absent from this package. Third-party Python packages retain their own licences.
+The [licence and asset notice](ASSET_LICENSES.md) lists the original and newly authored software covered by MIT, separate terms for documentation and screenshots, and attribution for the optional CC BY 4.0 geographic source. The approved local ALKIS capture and its per-feature results and maps are absent from this package. Third-party Python packages retain their own licences.
 
 ## Research background
 
-Jianing Zhang's TUM ESPACE master's thesis, *Urban Building Energy Mapping and the Development of a Baseline Heat Demand Dataset*, examined evidence-conditioned residential heat-demand mapping in Flensburg. This workbench adapts selected research concepts for evidence review and reproducibility. The author led the product scoping and acceptance with AI-assisted implementation and documentation. [Case study](PRODUCT_CASE_STUDY.md)
+The workbench draws on Jianing Zhang's TUM ESPACE master's research on evidence-conditioned residential heat-demand mapping in Flensburg. This workbench adapts selected research concepts for evidence review and reproducibility. The author led the product scoping and acceptance with AI-assisted implementation and documentation. [Case study](PRODUCT_CASE_STUDY.md)

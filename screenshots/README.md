@@ -1,6 +1,6 @@
 # Portfolio screenshots
 
-These images were captured from the running local workbench during P2 and P3 and reviewed for this candidate. All records shown are fictional. The geometry entry appears on the home page; no real building map or audit record is shown. No additional reuse permission is stated for original screenshot designs. [Asset rights](../ASSET_LICENSES.md)
+These images were captured from the running local workbench during P2 and P3 and reviewed for this candidate. All records shown are fictional. The geometry entry appears on the home page; no real building map or audit record is shown. The author approved these nine images for inclusion in this private repository. Rights the author controls in the original screenshot material are reserved. [Asset rights](../ASSET_LICENSES.md)
 
 | Image | Actual capture | Visible evidence |
 | --- | --- | --- |
