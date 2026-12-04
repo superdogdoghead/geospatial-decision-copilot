@@ -1,6 +1,6 @@
 # Linux acceptance procedure
 
-The local Windows candidate passed. Linux acceptance for this exact revision is **NOT RUN**. The principal Linux requirement is an offline test container with only loopback, plus an actual Streamlit health check in that same isolation. The existing runner probes address resolution, sockets and a child process separately from the Linux network namespace check.
+The [offline workflow run history](https://github.com/superdogdoghead/geospatial-decision-copilot/actions/workflows/planner-offline.yml) records Linux acceptance by commit SHA. Check the run for the revision you intend to use. The principal Linux requirement is an offline test container with only loopback, plus an actual Streamlit health check in that same isolation. The existing runner probes address resolution, sockets and a child process separately from the Linux network namespace check.
 
 ## Run locally with an existing Docker environment
 
