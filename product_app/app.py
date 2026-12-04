@@ -253,7 +253,7 @@ def main():
         st.markdown("**Geospatial Decision Copilot**")
         mode = st.selectbox("Workflow", WORKFLOWS, format_func=lambda value: DESTINATIONS.get(value, (value,))[0],
                             key="dataset_mode", on_change=_reset_mode)
-        st.caption("Local workbench · Offline deterministic Copilot")
+        st.caption("Local workbench · Offline by default")
     if mode == "Overview":
         _overview()
         return

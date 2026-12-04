@@ -6,6 +6,8 @@ from zipfile import ZipFile
 
 import streamlit as st
 
+from product_app.gemini_panel import reset_gemini_panel
+from product_app.gemini_workbench import BUNDLED_CSV, is_bundled_csv
 from product_app.ingestion import inspect_csv_pilot, run_csv_pilot, validate_csv_pilot
 from product_app.ingestion.csv_reader import SYNTHETIC_NOTICE, read_sources
 from product_app.ingestion.models import ValidationReport
@@ -20,6 +22,7 @@ from product_app.upload_workflow import (
 
 
 def reset_upload(*, keep_identity=False):
+    reset_gemini_panel()
     workflow = st.session_state.pop("upload_workflow", None)
     if workflow is not None:
         workflow.copilot.invalidate()
@@ -278,11 +281,10 @@ def _validated_bounds(directory, revision):
 
 
 def _example_archive():
-    directory = Path(__file__).with_name("tests") / "fixtures" / "user_data_csv_synthetic"
     data = BytesIO()
     with ZipFile(data, "w") as archive:
         for role in FILE_LABELS:
-            path = directory / f"{role}.csv"
+            path = BUNDLED_CSV / f"{role}.csv"
             archive.writestr(path.name, path.read_bytes())
     return data.getvalue()
 
@@ -322,6 +324,7 @@ def render_upload():
     previous = workflow.fingerprint
     workflow.synchronize(fingerprint(uploads, manifest, intake_errors))
     if workflow.fingerprint != previous:
+        reset_gemini_panel()
         st.session_state.pop("explanation", None)
 
     missing = [FILE_LABELS[role] for role in FILE_LABELS if role in REQUIRED and role not in uploads]
@@ -388,7 +391,8 @@ def render_upload():
         row = payload["buildings"][index]
         selected = row["building_id"]
     if workflow.report is not None:
-        render_upload_copilot(workflow, selected, prefix, scenario, synthetic=synthetic)
+        render_upload_copilot(workflow, selected, prefix, scenario, synthetic=synthetic,
+                              bundled=is_bundled_csv(uploads, synthetic, intake_errors))
     if workflow.state is State.RUN_COMPLETE:
         base = f"/buildings/{index}"
         analysis_exports(identity={"dataset_id": payload["dataset"]["dataset_id"], "run_id": payload["run_id"],

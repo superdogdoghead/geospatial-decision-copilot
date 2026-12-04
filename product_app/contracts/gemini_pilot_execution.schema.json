@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.invalid/gemini_pilot_execution.schema.json",
+  "title": "Gemini pilot run result",
+  "type": "array",
+  "minItems": 8,
+  "maxItems": 8,
+  "prefixItems": [
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-01"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-02"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-03"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-04"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-05"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-06"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-07"
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/case",
+      "properties": {
+        "case_id": {
+          "const": "G-08"
+        }
+      }
+    }
+  ],
+  "items": false,
+  "$defs": {
+    "selector": {
+      "$ref": "gemini_planner_request.schema.json#/$defs/selector_schema_literal/const"
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "pilot_run_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "case_id": {
+          "enum": [
+            "G-01",
+            "G-02",
+            "G-03",
+            "G-04",
+            "G-05",
+            "G-06",
+            "G-07",
+            "G-08"
+          ]
+        },
+        "request_digest": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          ]
+        },
+        "execution_state": {
+          "enum": [
+            "NOT_RUN",
+            "DISPATCHING",
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "actual_selector": {
+          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/selector" }]
+        },
+        "expected_selector": {
+          "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/selector" }]
+        },
+        "accuracy_result": {
+          "enum": ["MATCH", "MISMATCH", "NOT_ASSESSED"]
+        },
+        "telemetry": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "gemini_pilot_telemetry.schema.json"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pilot_run_id",
+        "case_id",
+        "request_digest",
+        "execution_state",
+        "timestamp",
+        "actual_selector",
+        "expected_selector",
+        "accuracy_result",
+        "telemetry"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "case_id": { "const": "G-01" } } },
+          "then": { "properties": { "expected_selector": { "type": "object" } } }
+        },
+        {
+          "if": { "properties": { "accuracy_result": { "const": "NOT_ASSESSED" } } },
+          "then": { "properties": { "actual_selector": { "type": "null" } } },
+          "else": { "properties": { "actual_selector": { "type": "object" },
+                                    "execution_state": { "const": "PASS" } } }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_state": {
+                "const": "NOT_RUN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "request_digest": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "request_digest": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_state": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "telemetry": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "telemetry": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_state": {
+                "const": "PASS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "telemetry": {
+                "properties": {
+                  "validation_result": {
+                    "const": "PASS"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_state": {
+                "const": "FAIL"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "telemetry": {
+                "properties": {
+                  "validation_result": {
+                    "const": "FAIL"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

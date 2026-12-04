@@ -1,6 +1,6 @@
 # Product architecture
 
-The calculation engine, the evidence record and the explanation module have separate responsibilities. All paths run locally. The real geometry audit has its own output contract and never enters the heat calculation path.
+The calculation engine, the evidence record and the explanation module have separate responsibilities. Calculations and citation resolution run locally. The optional Gemini route sends only the question that the user approves and a static capability catalogue. The real geometry audit has its own output contract and never enters the heat calculation path.
 
 ```mermaid
 flowchart TD
@@ -35,12 +35,14 @@ flowchart TD
     U --> O
     J --> O
 
-    Z["Future LLM planner seam · deferred"] -. option .-> P
+    Q --> Z["Bundled synthetic only · exact preview and consent"]
+    Z --> M["Gemini · four-field interpretation"]
+    M --> G
 
     classDef evidence fill:#e7f3f1,stroke:#16766e,color:#183844;
     classDef optional fill:#edf1f4,stroke:#657982,color:#183844;
     class D,U,G evidence
-    class C,L,J,Z optional
+    class C,L,J,Z,M optional
 ```
 
 | Responsibility | Main implementation |
@@ -50,7 +52,7 @@ flowchart TD
 | Evidence contracts | [Snapshot 1.1.0](../product_app/contracts/evidence_snapshot.schema.json) · [Snapshot 2.0.0](../product_app/contracts/user_data_evidence_snapshot_2.schema.json) |
 | Offline reasoning boundary | [Demo rules](../product_app/copilot.py) · [User-data routing](../product_app/user_copilot_planner.py) · [Grounding](../product_app/user_copilot_grounding.py) · [Session binding](../product_app/user_copilot_session.py) |
 | Geometry quality | [ALKIS audit](../product_app/polygon_alkis_intake.py) · [Polygon output contract](../product_app/contracts/polygon_spatial_alkis_output.schema.json) |
-| Future seam | [Local fake transport](../product_app/planner_fake_transport.py) · [Fake Planner Evals](../product_app/tests/test_real_llm_planner_evals.py) |
+| Optional Gemini planning | [Consent with active view binding](../product_app/gemini_workbench.py) · [REST adapter and selector validation](../product_app/gemini_planner.py) · [Focused tests](../product_app/tests/test_gemini_workbench.py) |
 
 Question text cannot change source data, parameters or review decisions. The user-data explanation resolves approved evidence through the active snapshot, then a local template renders values and units. Numeric, scope, provenance and context checks happen locally. Geometry exports include provenance and source attribution alongside the audit.
 

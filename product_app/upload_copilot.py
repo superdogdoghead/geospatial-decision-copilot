@@ -3,6 +3,7 @@ import streamlit as st
 
 from product_app.copilot_evidence import user_citations
 from product_app.copilot_panel import question_input, render_answer, render_context
+from product_app.gemini_panel import GEMINI, OFFLINE, render_gemini_panel, reset_gemini_panel
 from product_app.user_copilot import ask_user_copilot
 from product_app.user_copilot_session import capture_view
 
@@ -37,7 +38,7 @@ def upload_suggestions(view, scenario):
     return examples
 
 
-def render_upload_copilot(workflow, building, prefix, scenario, *, synthetic):
+def render_upload_copilot(workflow, building, prefix, scenario, *, synthetic, bundled=False):
     session = workflow.copilot
     view = capture_view(workflow.dataset_id, workflow.state.value, report=workflow.report,
                         acknowledgement=workflow.acknowledgement, snapshot=workflow.snapshot, building=building)
@@ -48,16 +49,31 @@ def render_upload_copilot(workflow, building, prefix, scenario, *, synthetic):
     details = tuple((label, value) for label, value in (
         ("Dataset ID", view.dataset_id), ("Input revision", view.input_revision), ("Run ID", view.run_id),
     ) if value is not None)
+    mode = OFFLINE
+    if bundled and payload and dataset["is_synthetic"]:
+        mode = st.radio("Copilot mode", (OFFLINE, GEMINI), key=prefix + "copilot_mode",
+                        horizontal=True, on_change=session.invalidate)
+    if mode == OFFLINE:
+        reset_gemini_panel()
     render_context(dataset=dataset["label"] if dataset else "Current upload", kind=kind, building=building,
                    scenario=scenario if dataset else None,
                    scope=("Selected building · B2 for the dataset aggregate" if building is not None
                           else "Dataset aggregate" if dataset else "Current validation report"),
-                   version=payload["schema_version"] if payload else None, details=details)
+                   version=payload["schema_version"] if payload else None, details=details,
+                   copilot_label=GEMINI if mode == GEMINI else "Offline deterministic Copilot")
     key = prefix + "copilot_question"
     suggestions = upload_suggestions(view, scenario)
-    question = question_input(key, "Question about this upload", suggestions, session.invalidate)
-    if question is not None:
-        ask_user_copilot(session, question)
+    if mode == GEMINI:
+        origin = render_gemini_panel(session, view, scenario, key + "_gemini", bundled=bundled)
+        if origin is None:
+            return
+        source, active_question = origin
+    else:
+        source = OFFLINE
+        question = question_input(key, "Question about this upload", suggestions, session.invalidate)
+        if question is not None:
+            ask_user_copilot(session, question)
+        active_question = st.session_state[key].strip()
 
     if st.session_state.get("upload_workflow") is not workflow:
         return
@@ -83,11 +99,18 @@ def render_upload_copilot(workflow, building, prefix, scenario, *, synthetic):
         alternative = suggestions[alt_index][1]
         if status == "unavailable":
             alternative = next((text for label, text in suggestions if label == "Review dataset quality"), None)
+    offline_suggestions = source == "Offline fallback" and status == "refused" and suggestions
+    if mode == GEMINI:
+        st.caption(f"Answer source · {source}")
     render_answer(
-        key=key + response["request_id"], status=status, question=st.session_state[key].strip(),
-        answer=answer, citations=citations, alternative=alternative,
+        key=key + response["request_id"], status=status, question=active_question,
+        answer=answer, citations=citations, alternative=None if offline_suggestions else alternative,
         findings=[row["text"] for row in response["findings"] if row["text"] != answer],
         uncertainty=[row["text"] for row in response["uncertainty"] if row["text"] != answer],
         limitations=[row["text"] for row in response["limitations"] if row["text"] != answer],
         advice=[row["text"] for row in response["recommendations"]],
     )
+    if offline_suggestions:
+        st.markdown("**Supported offline questions**")
+        for _, example in suggestions[:3]:
+            st.text(example)

@@ -41,9 +41,9 @@ class Citation:
 
 
 def render_context(*, dataset, kind, building, scenario, scope, version=None, details=(),
-                   details_label="Dataset and run identifiers"):
+                   details_label="Dataset and run identifiers", copilot_label="Offline deterministic Copilot"):
     st.subheader("Evidence-grounded Copilot")
-    st.caption("Offline deterministic Copilot")
+    st.caption(copilot_label)
     with st.container(border=True):
         st.markdown("**Current context**")
         st.text(f"Dataset · {dataset} ({kind})")

@@ -7,7 +7,7 @@ from types import MappingProxyType
 
 from jsonschema import Draft202012Validator
 
-from product_app.user_copilot_planner import Question
+from product_app.user_copilot_planner import Question, classify_question
 from product_app.user_copilot_templates import B2, QUALITY, RISK, SCENARIOS, SELECTED, SETTINGS, SUMMARY
 
 SCHEMA_PATH = Path(__file__).with_name("contracts") / "planner_interpretation.schema.json"
@@ -49,6 +49,58 @@ class Interpretation:
     metrics: tuple[str, ...]
     settings: tuple[str, ...]
     reason: str | None
+
+
+class InterpretationError(ValueError):
+    """Fixed local rule code with no model or user content."""
+
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+def gemini_capabilities(*, live=False):
+    """Expose the canonical capabilities supported by the selected request path."""
+    return {intent: {"scope": _SCOPE[intent],
+                     "template_categories": [name for name in names if live or name != "b2_values"]}
+            for intent, names in _CAPABILITIES.items()}
+
+
+def live_selector_parameters(intent, capability, question):
+    """Fill explicitly named parameters after Gemini selects intent and template."""
+    local = classify_question(question, None)
+    if local.name == "denied" or (local.decline and local.decline != "clarification_required"):
+        raise InterpretationError("question_outside_product_scope", "The requested operation or metric is unavailable")
+    text = question.casefold()
+    metrics = tuple(name for name, pattern in {
+        "b0": r"\b(?:b0|baseline|reference (?:heat[- ]demand|estimate))\b",
+        "b1": r"\b(?:b1|area sensitivity|area[- ]adjusted)\b",
+        "floor_area": r"\b(?:floor[- ]area|storeys)\b",
+        "mean": r"\b(?:mean|average)\b",
+        "p05": r"\b(?:p0?5|5th percentile)\b",
+        "p95": r"\b(?:p95|95th percentile)\b",
+        "width": r"\b(?:interval width|width of the interval)\b",
+        "counter": r"\b(?:unsupported lookups?|lookup (?:counts?|counter)|building-draw counter)\b",
+        "seed": r"\bseed\b",
+        "draws": r"\bdraws\b",
+    }.items() if re.search(pattern, text))
+    allowed = _METRICS.get(capability, ())
+    requested = tuple(metric for metric in metrics if metric in allowed)
+    explicit = {metric for metric in metrics if metric != "floor_area" or intent == SELECTED or intent == RISK}
+    if capability == "b2_interval":
+        explicit -= {"p05", "p95", "width"}
+    if capability == "floor_reason":
+        explicit.discard("floor_area")
+    if explicit - set(requested):
+        raise InterpretationError("question_metric_conflict", "The interpretation omits a requested metric")
+    if not requested and capability == "selected_values":
+        requested = ("b0",)
+    if not requested and capability == "b2_values":
+        requested = ("mean", "p05", "p95", "width")
+    settings = tuple(name for name, pattern in zip(
+        SETTINGS, (r"\bindependent\b", r"\b(?:grouped|spatially grouped)\b"), strict=True,
+    ) if re.search(pattern, text)) if capability in _SETTING_CAPABILITIES else ()
+    return requested, settings
 
 
 def public_catalogue():
@@ -94,18 +146,19 @@ def parse_interpretation(raw):
         allowed = _AMBIGUOUS if item.decision == "clarify" else _UNSUPPORTED
         if (item.reason not in allowed or any(x is not None for x in (item.intent, item.scope, item.capability))
                 or item.scenarios or item.metrics or item.settings):
-            raise ValueError("Non-interpretation decisions cannot specify an execution plan")
+            raise InterpretationError("refusal_has_plan", "Non-interpretation decisions cannot specify an execution plan")
         return item
-    if (item.reason is not None or item.capability not in _CAPABILITIES.get(item.intent, ())
-            or _SCOPE[item.intent] != item.scope):
-        raise ValueError("Intent, scope and capability do not agree")
+    if item.reason is not None or item.capability not in _CAPABILITIES.get(item.intent, ()):
+        raise InterpretationError("intent_template_mismatch", "Intent, scope and capability do not agree")
+    if _SCOPE[item.intent] != item.scope:
+        raise InterpretationError("intent_scope_mismatch", "Intent, scope and capability do not agree")
     allowed_metrics = _METRICS.get(item.capability, ())
     if set(item.metrics) - set(allowed_metrics) or (item.capability in {"b2_values", "selected_values"} and not item.metrics):
-        raise ValueError("Invalid metrics for the selected capability")
+        raise InterpretationError("invalid_metrics", "Invalid metrics for the selected capability")
     if item.settings and item.capability not in _SETTING_CAPABILITIES:
-        raise ValueError("Dependence settings are unavailable for this capability")
+        raise InterpretationError("invalid_dependence_settings", "Dependence settings are unavailable for this capability")
     if item.scenarios and not _uses_scenarios(item):
-        raise ValueError("Scenario selection is unavailable for this capability")
+        raise InterpretationError("scenarios_not_applicable", "Scenario selection is unavailable for this capability")
     return item
 
 
@@ -137,11 +190,17 @@ def to_local_question(plan, question_text):
         settings = SETTINGS
     if plan.capability == "b2_grouped_method":
         settings = ("grouped_500m",)
-    if ((scopes and scopes != {plan.scope}) or mentions != set(plan.scenarios)
-            or metric_hints - (set(plan.metrics) | interval_hints)
-            or (setting_hints and setting_hints != set(settings))
-            or (re.search(r"\bb2\b", text) and plan.intent != B2)):
-        raise ValueError("Plan conflicts with the question's explicit scope, metrics or scenario")
+    conflict = "Plan conflicts with the question's explicit scope, metrics or scenario"
+    if scopes and scopes != {plan.scope}:
+        raise InterpretationError("question_scope_conflict", conflict)
+    if mentions != set(plan.scenarios):
+        raise InterpretationError("question_scenario_conflict", conflict)
+    if metric_hints - (set(plan.metrics) | interval_hints):
+        raise InterpretationError("question_metric_conflict", conflict)
+    if setting_hints and setting_hints != set(settings):
+        raise InterpretationError("question_setting_conflict", conflict)
+    if re.search(r"\bb2\b", text) and plan.intent != B2:
+        raise InterpretationError("question_b2_conflict", conflict)
     scenarios = tuple(name for name in SCENARIOS if name in plan.scenarios)
     if not scenarios and plan.intent != QUALITY:
         scenarios = ("existing",)

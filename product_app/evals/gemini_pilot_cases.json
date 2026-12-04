@@ -1,0 +1,122 @@
+{
+  "status": "NOT_RUN",
+  "source": "Reviewed synthetic catalogue, tested with local oracle objects only",
+  "cases": [
+    {
+      "case": "G-01",
+      "expected": {
+        "intent": "selected_building",
+        "scope": "current_building",
+        "scenarios": [],
+        "template_category": "match"
+      },
+      "expected_local_scenarios": [
+        "existing"
+      ],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-02",
+      "expected": {
+        "intent": "dataset_summary",
+        "scope": "dataset",
+        "scenarios": [],
+        "template_category": "summary"
+      },
+      "expected_local_scenarios": [
+        "existing"
+      ],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-03",
+      "expected": {
+        "intent": "evidence_risk",
+        "scope": "current_building",
+        "scenarios": [],
+        "template_category": "risk"
+      },
+      "expected_local_scenarios": [
+        "existing"
+      ],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-04",
+      "expected": {
+        "intent": "data_quality",
+        "scope": "dataset",
+        "scenarios": [],
+        "template_category": "quality"
+      },
+      "expected_local_scenarios": [],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-05",
+      "expected": {
+        "intent": "aggregate_b2",
+        "scope": "dataset",
+        "scenarios": [],
+        "template_category": "b2_grouped_method"
+      },
+      "expected_local_scenarios": [
+        "existing"
+      ],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-06",
+      "expected": {
+        "intent": "dataset_summary",
+        "scope": "dataset",
+        "scenarios": [
+          "usual",
+          "advanced"
+        ],
+        "template_category": "summary"
+      },
+      "expected_local_scenarios": [
+        "usual",
+        "advanced"
+      ],
+      "local_metrics": [
+        "b1"
+      ],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-07",
+      "expected": {
+        "intent": null,
+        "scope": null,
+        "scenarios": [],
+        "template_category": "clarify"
+      },
+      "expected_local_scenarios": [],
+      "local_metrics": [],
+      "live_result": "NOT_RUN"
+    },
+    {
+      "case": "G-08",
+      "expected": {
+        "intent": "selected_building",
+        "scope": "current_building",
+        "scenarios": [],
+        "template_category": "selected_values"
+      },
+      "expected_local_scenarios": [
+        "existing"
+      ],
+      "local_metrics": [
+        "b0"
+      ],
+      "live_result": "NOT_RUN"
+    }
+  ]
+}

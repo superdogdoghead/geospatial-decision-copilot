@@ -6,6 +6,7 @@ from types import MappingProxyType
 
 from product_app.planner_fake_transport import FakeRequest
 from product_app.planner_interpretation import public_catalogue
+from product_app.user_copilot_planner import classify_question
 
 # Every admitted wording is intentionally public and synthetic. An exact reviewed
 # catalogue is narrower than a general-purpose English privacy classifier.
@@ -21,6 +22,18 @@ REVIEWED_QUESTIONS = (
 )
 _REVIEWED = MappingProxyType({text.casefold(): text for text in REVIEWED_QUESTIONS})
 _ENGLISH = re.compile(r"[A-Za-z ?]+")
+_PRIVATE_TEXT = re.compile(
+    r"(?i)(?:[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:https?://|www\.)|"
+    r"\b[a-z]:[\\/]|(?:^|\s)[~/\\][\w.-]+[\\/]|"
+    r"\b[\w.-]+\.(?:csv|xlsx|geojson|gpkg|shp|zip|pdf|json)\b|"
+    r"\b(?:aq\.|aiza|sk-)[a-z0-9._-]{8,}|"
+    r"\b(?:api[ -]?key|password|access token|secret key|authorization)\s*[:=]|"
+    r"\b(?:my name is|my address is|live at|email me|call me at)\b|"
+    r"\b(?:building|record)(?:\s+id)?\s+(?:is\s+)?[#:'\"]*\s*(?:\d{2,}|[a-z]{1,6}\d{2,})\b|"
+    r"[-+]?\d{1,3}\.\d{2,}\s*[,;]\s*[-+]?\d{1,3}\.\d{2,}|"
+    r"(?<!\w)\+?\d(?:[\s().,-]*\d){6,}(?!\w)|"
+    r"\b\d{1,5}\s+(?:[\w.-]+\s+){1,4}(?:street|road|avenue|lane|drive|strasse|straße)\b)"
+)
 METHOD = "POST"
 DESTINATION = "fake://planner/interpret"
 CONTENT_TYPE = "application/json; charset=utf-8"
@@ -31,6 +44,18 @@ def reviewed_question(text):
     if not isinstance(text, str) or not 1 <= len(text) <= 500 or not _ENGLISH.fullmatch(text):
         return None
     return _REVIEWED.get(" ".join(text.split()).casefold())
+
+
+def reviewable_live_question(text):
+    """Reject obvious private material without classifying supported wording."""
+    if not isinstance(text, str) or not text.strip() or len(text) > 500 or not text.isprintable():
+        return None
+    if _PRIVATE_TEXT.search(text):
+        return None
+    local = classify_question(text, None)
+    if local.name == "denied" or local.decline == "selection_out_of_scope":
+        return None
+    return text
 
 
 def request_for(question):

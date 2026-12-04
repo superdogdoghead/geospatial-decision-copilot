@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gemini pilot telemetry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "enum": [
+        "G-01",
+        "G-02",
+        "G-03",
+        "G-04",
+        "G-05",
+        "G-06",
+        "G-07",
+        "G-08",
+        "LIVE"
+      ]
+    },
+    "model_id": {
+      "enum": ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "interaction_status": {
+      "enum": [
+        null,
+        "completed",
+        "incomplete",
+        "failed",
+        "cancelled",
+        "in_progress",
+        "requires_action",
+        "requires_continuation"
+      ]
+    },
+    "latency_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "thinking_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "validation_result": {
+      "enum": [
+        "NOT_RUN",
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "failed_validation_stage": {
+      "enum": ["schema", "semantic"]
+    },
+    "error_category": {
+      "enum": [
+        null,
+        "not_approved",
+        "missing_or_invalid_key",
+        "connect_timeout",
+        "write_timeout",
+        "read_timeout",
+        "deadline_exceeded",
+        "timeout",
+        "connection",
+        "authentication",
+        "quota",
+        "http_error",
+        "incomplete",
+        "interaction_not_completed",
+        "invalid_response",
+        "request_not_reviewed",
+        "question_not_reviewed",
+        "pilot_stopped",
+        "busy"
+      ]
+    }
+  },
+  "required": [
+    "case_id",
+    "model_id",
+    "http_status",
+    "interaction_status",
+    "latency_ms",
+    "input_tokens",
+    "output_tokens",
+    "thinking_tokens",
+    "validation_result",
+    "error_category"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "validation_result": {
+            "const": "NOT_RUN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "http_status": {
+            "type": "null"
+          },
+          "interaction_status": {
+            "type": "null"
+          },
+          "latency_ms": {
+            "type": "null"
+          },
+          "input_tokens": {
+            "type": "null"
+          },
+          "output_tokens": {
+            "type": "null"
+          },
+          "thinking_tokens": {
+            "type": "null"
+          },
+          "error_category": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validation_result": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "http_status": {
+            "type": "integer",
+            "minimum": 200,
+            "maximum": 299
+          },
+          "interaction_status": {
+            "const": "completed"
+          },
+          "latency_ms": {
+            "type": "integer"
+          },
+          "error_category": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validation_result": {
+            "const": "FAIL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "latency_ms": {
+            "type": "integer"
+          },
+          "error_category": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}
